@@ -1,0 +1,316 @@
+
+<html>
+<head>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fb;
+    --surface2: #eef1f5;
+    --border: #dde1e8;
+    --text: #1e2a3a;
+    --text-muted: #5f6d80;
+    --accent: #e95420;
+    --accent2: #2563eb;
+    --green: #16a34a;
+    --red: #dc2626;
+    --yellow: #ca8a04;
+    --purple: #7c3aed;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 2.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--text);
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 0.6rem;
+  }
+  .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .meta { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 2rem; }
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; color: var(--accent2); margin-top: 1.25rem; margin-bottom: 0.5rem; }
+  p { margin-bottom: 0.7rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1.25rem; font-size: 0.88rem; }
+  th { background: var(--surface2); color: var(--text); text-align: left; padding: 0.6rem 0.7rem; border: 1px solid var(--border); font-weight: 600; }
+  td { padding: 0.55rem 0.7rem; border: 1px solid var(--border); background: var(--bg); vertical-align: top; }
+  tr:hover td { background: var(--surface); }
+  .win { color: var(--green); font-weight: 600; }
+  .lose { color: var(--red); font-weight: 600; }
+  .partial { color: var(--yellow); font-weight: 600; }
+  .muted { color: var(--text-muted); }
+  ul, ol { margin: 0.4rem 0 0.9rem 1.4rem; }
+  li { margin-bottom: 0.35rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.1rem;
+    margin: 0.75rem 0;
+  }
+  .card-red { background: #fef2f2; border: 1px solid #fca5a5; border-left: 4px solid var(--red); border-radius: 8px; padding: 1.1rem; margin: 0.75rem 0; }
+  .card-green { background: #f0fdf4; border: 1px solid #86efac; border-left: 4px solid var(--green); border-radius: 8px; padding: 1.1rem; margin: 0.75rem 0; }
+  .card-yellow { background: #fefce8; border: 1px solid #fde047; border-left: 4px solid var(--yellow); border-radius: 8px; padding: 1.1rem; margin: 0.75rem 0; }
+  .card-blue { background: #eff6ff; border: 1px solid #93c5fd; border-left: 4px solid var(--accent2); border-radius: 8px; padding: 1.1rem; margin: 0.75rem 0; }
+  blockquote {
+    border-left: 3px solid var(--accent);
+    padding: 0.6rem 1rem;
+    margin: 0.75rem 0;
+    background: var(--surface);
+    border-radius: 0 6px 6px 0;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.75rem 0; }
+  @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } body { padding: 1rem; } }
+  strong { color: var(--text); }
+  .footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<h1>🗄️ Bangkok Insurance — DB Monitoring Bake-Off</h1>
+<div class="subtitle">Grafana Cloud vs. Datadog vs. Dynatrace vs. Elastic</div>
+<div class="meta">📅 June 23, 2026 &nbsp;·&nbsp; 👤 Rene Wong, Strategic Channel Manager &nbsp;·&nbsp; 🎯 4-Way Evaluation Prep</div>
+
+<!-- SUMMARY -->
+<h2>Summary</h2>
+
+<div class="card-red">
+  <strong>🔴 Our Gap:</strong> Oracle query-level diagnostics (explain plans, query samples, wait events). Datadog and Dynatrace have it. Elastic has it in Preview. We don't — only Oracle infrastructure metrics today.
+</div>
+<div class="card-green">
+  <strong>🟢 Where We Win:</strong> MySQL/PostgreSQL depth (no query caps, 2x retention, AI optimization), lowest cost (~$29/host vs. $58–$85+), open standards, 150+ data source correlation, and no vendor lock-in.
+</div>
+<div class="card-yellow">
+  <strong>🟡 Strategy:</strong> Don't fight on Oracle alone. Reframe to <em>full database fleet</em> + <em>total platform cost</em> + <em>open architecture</em>.
+</div>
+
+<!-- ORACLE GAP -->
+<h2>Oracle: Honest Comparison</h2>
+
+<table>
+  <tr><th>Capability</th><th>Datadog</th><th>Dynatrace</th><th>Elastic</th><th>Grafana</th></tr>
+  <tr>
+    <td><strong>Oracle DB Support</strong></td>
+    <td class="win">✅ GA</td>
+    <td class="win">✅ GA — Best (RAC, CDB/PDB, Exadata)</td>
+    <td class="partial">⚠️ Preview (OTel-based)</td>
+    <td class="lose">❌ Infra metrics only</td>
+  </tr>
+  <tr>
+    <td><strong>Oracle Query Insights</strong></td>
+    <td class="win">✅ Samples, explain plans, waits</td>
+    <td class="win">✅ TopN queries, patterns</td>
+    <td class="partial">⚠️ Active sampling, Top-N (dev stability)</td>
+    <td class="lose">❌ None</td>
+  </tr>
+  <tr>
+    <td><strong>Oracle Infra Metrics</strong></td>
+    <td class="win">✅</td>
+    <td class="win">✅</td>
+    <td class="win">✅</td>
+    <td class="win">✅ Via Integration</td>
+  </tr>
+  <tr>
+    <td><strong>Data Collector</strong></td>
+    <td>Proprietary agent</td>
+    <td>ActiveGate (agentless on DB)</td>
+    <td>OTel Collector (open)</td>
+    <td>Alloy (open-source, OTel)</td>
+  </tr>
+</table>
+
+<p><strong>Bottom line:</strong> Dynatrace is strongest on Oracle. Datadog is solid. Elastic is early-stage (Preview). We cover Oracle infrastructure but not query diagnostics.</p>
+
+<!-- FEATURE MATRIX -->
+<h2>Key Feature Comparison</h2>
+
+<table>
+  <tr><th>Feature</th><th>Grafana</th><th>Datadog</th><th>Dynatrace</th><th>Elastic</th></tr>
+  <tr>
+    <td><strong>Supported DBs</strong></td>
+    <td>MySQL, PostgreSQL</td>
+    <td>MySQL, PG, Oracle, SQL Server, MongoDB</td>
+    <td>Oracle, MySQL, PG, SQL Server, Snowflake, SAP HANA, DB2, MariaDB</td>
+    <td>Oracle (Preview), MySQL, PG</td>
+  </tr>
+  <tr>
+    <td><strong>Query Cap</strong></td>
+    <td class="win">✅ No limit</td>
+    <td class="lose">❌ 200/host</td>
+    <td class="win">✅ No cap</td>
+    <td class="win">✅ Configurable</td>
+  </tr>
+  <tr>
+    <td><strong>Query Sample Retention</strong></td>
+    <td class="win">30 days</td>
+    <td class="lose">15 days</td>
+    <td>Configurable (Grail)</td>
+    <td>Configurable</td>
+  </tr>
+  <tr>
+    <td><strong>Explain Plans</strong></td>
+    <td>✅ Visual</td><td>✅</td><td>✅</td><td>✅</td>
+  </tr>
+  <tr>
+    <td><strong>AI Optimization</strong></td>
+    <td class="win">✅ Index recs + query rewrites with SQL</td>
+    <td class="partial">⚠️ Limited</td>
+    <td class="win">✅ Davis AI root cause</td>
+    <td class="partial">⚠️ General AI (not DB-specific)</td>
+  </tr>
+  <tr>
+    <td><strong>Trace → DB Correlation</strong></td>
+    <td>✅ Native</td><td>✅ Via APM</td><td>✅ Via OneAgent</td><td class="partial">⚠️ Manual</td>
+  </tr>
+  <tr>
+    <td><strong>Open Standards</strong></td>
+    <td class="win">✅ OTel, PromQL, Loki</td>
+    <td class="lose">❌ Proprietary</td>
+    <td class="lose">❌ DQL, proprietary</td>
+    <td class="win">✅ OTel-based</td>
+  </tr>
+  <tr>
+    <td><strong>Multi-Source Dashboards</strong></td>
+    <td class="win">✅ 150+ sources</td>
+    <td class="lose">Datadog only</td>
+    <td class="lose">Dynatrace only</td>
+    <td class="partial">Elastic ecosystem</td>
+  </tr>
+</table>
+
+<!-- PRICING -->
+<h2>Pricing at a Glance</h2>
+
+<table>
+  <tr><th>Vendor</th><th>Approx. Cost per DB Host/Month</th><th>Watch Out For</th></tr>
+  <tr>
+    <td><strong>Grafana Cloud</strong></td>
+    <td class="win">~$29</td>
+    <td>No hidden fees. Usage-based. No per-query charges.</td>
+  </tr>
+  <tr>
+    <td><strong>Datadog</strong></td>
+    <td class="lose">~$85 (DBM + mandatory Infra)</td>
+    <td>200 query/host cap. 99th percentile billing. Extra APM cost.</td>
+  </tr>
+  <tr>
+    <td><strong>Dynatrace</strong></td>
+    <td class="lose">~$58 (8GB host) → ~$460 (64GB Oracle host)</td>
+    <td>Memory-based pricing scales fast. Annual commit. Logs/traces extra.</td>
+  </tr>
+  <tr>
+    <td><strong>Elastic</strong></td>
+    <td class="partial">Variable ($0.09/GB ingest + retention)</td>
+    <td>DTS fees add 10-15%+. Support surcharge 5-15%. 1TB/day cap.</td>
+  </tr>
+</table>
+
+<!-- COMPETITOR QUICK TAKES -->
+<h2>Competitor Quick Takes</h2>
+
+<div class="grid-2">
+  <div class="card-red">
+    <h3>🐕 Datadog</h3>
+    <p><strong>Their edge:</strong> Broader DB support (5 engines incl. Oracle).</p>
+    <p><strong>Our counter:</strong> 200-query cap per host is a real production pain. 2x sample retention (30d vs 15d). AI gives exact SQL fixes. ~3x cheaper per host.</p>
+  </div>
+  <div class="card-red">
+    <h3>🔷 Dynatrace</h3>
+    <p><strong>Their edge:</strong> Best Oracle story (RAC, Exadata, CDB/PDB). Broadest DB fleet (8 engines).</p>
+    <p><strong>Our counter:</strong> Memory-based pricing scales brutally on large DB hosts. Full lock-in (OneAgent + Grail + DQL). No native IRM — needs PagerDuty bolt-on.</p>
+  </div>
+  <div class="card-red">
+    <h3>🟡 Elastic</h3>
+    <p><strong>Their edge:</strong> Oracle OTel content pack with query sampling + explain plans.</p>
+    <p><strong>Our counter:</strong> Oracle pack is <strong>Preview</strong> (not production-ready). Full-text indexing = high storage cost. Hidden DTS fees. PaaS management overhead.</p>
+  </div>
+  <div class="card-green">
+    <h3>🟠 Grafana Cloud</h3>
+    <p><strong>Lead with:</strong> Lowest cost. Open standards (no lock-in). 150+ data source correlation. AI query optimization. Native IRM. Agentic AI assistant that takes action.</p>
+    <p><strong>Be honest about:</strong> Oracle DB O11y gap. MySQL + PostgreSQL only today. SQL Server next (H2 2026).</p>
+  </div>
+</div>
+
+<!-- WHAT TO ASK -->
+<h2>Questions to Ask Bangkok Insurance</h2>
+
+<div class="card">
+  <ol>
+    <li><strong>"What's your full database fleet?"</strong> — How many Oracle vs. MySQL vs. PostgreSQL? What % is Oracle?</li>
+    <li><strong>"Beyond databases, what else do you monitor?"</strong> — K8s, cloud, apps? DB shouldn't be evaluated in isolation.</li>
+    <li><strong>"What's your observability budget trend?"</strong> — FinOps pressure is our biggest lever.</li>
+    <li><strong>"Are you committed to OpenTelemetry?"</strong> — If yes, Datadog/Dynatrace require proprietary agents for full features.</li>
+    <li><strong>"How did you test each vendor?"</strong> — Did Elastic demo Preview or GA? Did Dynatrace show Grail or legacy?</li>
+    <li><strong>"What drove the Oracle bake-off specifically?"</strong> — Ongoing tuning need or a checkbox?</li>
+  </ol>
+</div>
+
+<!-- SCENARIOS -->
+<h2>Recommended Play by Scenario</h2>
+
+<table>
+  <tr><th>If Bangkok Insurance is…</th><th>Play</th><th>Risk</th></tr>
+  <tr>
+    <td>Oracle-only fleet, query diagnostics is #1</td>
+    <td>Compete on total platform cost + open standards. Acknowledge gap honestly.</td>
+    <td class="lose">High</td>
+  </tr>
+  <tr>
+    <td>Mixed fleet (Oracle + MySQL/PG)</td>
+    <td class="win"><strong>Strong play.</strong> Win on MySQL/PG depth + Oracle infra + cost savings.</td>
+    <td class="partial">Medium</td>
+  </tr>
+  <tr>
+    <td>Full-stack observability needs</td>
+    <td class="win"><strong>Lead with platform.</strong> One bill, one UI, 150+ sources, native IRM.</td>
+    <td class="partial">Medium</td>
+  </tr>
+  <tr>
+    <td>Cost-sensitive / FinOps pressure</td>
+    <td class="win"><strong>Cost wedge wins.</strong> ~$29 vs. $58–$85+. Clear TCO advantage.</td>
+    <td class="win">Low</td>
+  </tr>
+</table>
+
+<!-- TALK TRACKS -->
+<h2>Ready-to-Use Talk Tracks</h2>
+
+<div class="card-blue">
+  <h3>vs. Datadog</h3>
+  <p><em>"Datadog's 200-query cap per host is a real production limitation — the queries you can't see are often the ones causing problems. We have no cap, 30-day sample retention vs. their 15, and AI that gives you the exact SQL to fix issues. At roughly a third of the cost."</em></p>
+</div>
+
+<div class="card-blue">
+  <h3>vs. Dynatrace</h3>
+  <p><em>"Dynatrace has the best Oracle story — we're honest about that. The question is total cost: their memory-based pricing means a 64GB Oracle host costs ~$460/month before logs or traces. Everything requires their ecosystem — OneAgent, Grail, DQL — that's deep lock-in. We offer open standards, lower cost, and match or beat them on everything outside Oracle."</em></p>
+</div>
+
+<div class="card-blue">
+  <h3>vs. Elastic</h3>
+  <p><em>"Elastic's Oracle monitoring is still in Preview with development-stability features — not production-ready. Their full-text indexing model drives high storage costs, and hidden DTS fees add 10-15%+ to the bill. Our Loki approach is up to 75% cheaper for logs."</em></p>
+</div>
+
+<div class="footer">
+  <strong>🔒 Internal Use Only</strong> — Do not share with Bangkok Insurance or partners. Sources: Grafana Knowledge Library, Dynatrace docs, Elastic docs, Datadog docs, vendor pricing pages. Data as of June 2026.
+</div>
+
+</body>
+</html>
